@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aishuuu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: radial-gradient(circle at top,#1a001f,#000);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+/* Panda */
+.panda{
+  width:130px;
+  height:130px;
+  background:white;
+  border-radius:50%;
+  position:relative;
+  animation:bounce 2s infinite;
+  box-shadow:0 0 25px #ff4da6;
+}
+
+.panda:before,.panda:after{
+  content:"";
+  width:45px;
+  height:45px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:-18px;
+}
+.panda:before{left:10px;}
+.panda:after{right:10px;}
+
+.eye{
+  width:15px;
+  height:20px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:45px;
+}
+.left-eye{left:38px;}
+.right-eye{right:38px;}
+
+.blush{
+  width:18px;
+  height:10px;
+  background:pink;
+  border-radius:50%;
+  position:absolute;
+  top:70px;
+}
+.left-blush{left:20px;}
+.right-blush{right:20px;}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+.thought{
+  margin-top:15px;
+  font-size:18px;
+  color:#ff66b2;
+  text-shadow:0 0 10px #ff4da6;
+}
+
+/* Button */
+button{
+  margin-top:25px;
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff0080,#ff4da6);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff4da6;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+.hidden{display:none;}
+
+/* Progress */
+.progress{
+  width:80%;
+  height:20px;
+  background:#333;
+  border-radius:20px;
+  margin-top:20px;
+  overflow:hidden;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff0080,#ff4da6);
+}
+
+/* Message cards */
+.card{
+  width:85%;
+  padding:12px;
+  margin:10px;
+  background:#111;
+  border-radius:10px;
+  border:1px solid #ff4da6;
+}
+
+/* Gallery */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.gallery img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  margin:8px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.gallery img:hover{
+  transform:scale(1.1);
+}
+
+/* Fullscreen Image */
+#viewer{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  display:none;
+}
+#viewer img{
+  max-width:90%;
+  max-height:90%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+  <div class="panda">
+    <div class="eye left-eye"></div>
+    <div class="eye right-eye"></div>
+    <div class="blush left-blush"></div>
+    <div class="blush right-blush"></div>
+  </div>
+
+  <div class="thought" id="thought">
+    Hmm… someone special is here 🐼
+  </div>
+
+  <h1>Hey Aishuuu 💖</h1>
+  <button onclick="start()">Open My Heart</button>
+</div>
+
+<div class="container hidden" id="page2">
+  <h2>Measuring Your Cuteness...</h2>
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+  <h1 id="percent">0%</h1>
+</div>
+
+<div class="container hidden" id="page3">
+  <h2>Things Panda Wants To Say 🐼💭</h2>
+
+  <div class="card">You are not just cute… you are rare.</div>
+  <div class="card">Your loyalty makes you priceless.</div>
+  <div class="card">The respect you give me means everything.</div>
+  <div class="card">You make my life peaceful.</div>
+  <div class="card">You deserve the purest happiness.</div>
+
+  <button onclick="showGallery()">Our Photos 📸</button>
+</div>
+
+<div class="container hidden" id="page4">
+  <h2>Our Memories 💗</h2>
+  <div class="gallery">
+    <img src="photo1.jpg" onclick="openImg(this.src)">
+    <img src="photo2.jpg" onclick="openImg(this.src)">
+    <img src="photo3.jpg" onclick="openImg(this.src)">
+    <img src="photo4.jpg" onclick="openImg(this.src)">
+  </div>
+  <button onclick="finalPage()">Final Surprise 🎂</button>
+</div>
+
+<div class="container hidden" id="page5">
+  <h1>Happy Birthday Aishuuu 🎂</h1>
+  <p>
+  On 14/3/2008, someone extraordinary was born.  
+  I admire your loyalty.  
+  I cherish your respect.  
+  And I’m grateful you are part of my life.
+  </p>
+  <h2>Forever Yours,<br>Ram Kumar ❤️</h2>
+</div>
+
+<div id="viewer" onclick="closeImg()">
+  <img id="fullImg">
+</div>
+
+<script>
+
+let thoughts=[
+"Hmm… someone special is here 🐼",
+"Is it Aishuuu? 💕",
+"She is 107% cute I think...",
+"Should I tell her? 🥺",
+"Okay fine… let’s show her!"
+];
+
+let i=0;
+setInterval(()=>{
+  document.getElementById("thought").innerText=thoughts[i];
+  i=(i+1)%thoughts.length;
+},2500);
+
+function start(){
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+
+  let bar=document.getElementById("bar");
+  let percent=document.getElementById("percent");
+
+  let value=0;
+  let interval=setInterval(()=>{
+    value++;
+    bar.style.width=value+"%";
+    percent.innerText=value+"%";
+    if(value>=107){
+      clearInterval(interval);
+      setTimeout(()=>{
+        page2.classList.add("hidden");
+        page3.classList.remove("hidden");
+      },800);
+    }
+  },25);
+}
+
+function showGallery(){
+  page3.classList.add("hidden");
+  page4.classList.remove("hidden");
+}
+
+function finalPage(){
+  page4.classList.add("hidden");
+  page5.classList.remove("hidden");
+}
+
+function openImg(src){
+  document.getElementById("viewer").style.display="flex";
+  document.getElementById("fullImg").src=src;
+}
+
+function closeImg(){
+  document.getElementById("viewer").style.display="none";
+}
+
+</script>
+
+</body>
+  </html>
